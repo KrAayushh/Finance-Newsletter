@@ -286,26 +286,81 @@
       transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
     .update-col:hover { transform: translateY(-3px); border-color: #cbd5e0; box-shadow: 0 16px 34px rgba(0, 0, 0, .11); }
-    .update-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--ink); font-size: 14px; font-weight: 850; letter-spacing: .03em; text-transform: uppercase; }
-    .update-heading-label, .next-up-lead { position: relative; padding-bottom: 7px; }
-    .update-heading-label::after, .next-up-lead::after { position: absolute; left: 0; bottom: 0; width: 36px; height: 3px; border-radius: 2px; background: var(--yellow); content: ""; }
+    .update-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #eceff3;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .update-heading-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .update-heading-label, .next-up-lead { position: relative; padding-bottom: 0; }
+    .next-up-lead { padding-bottom: 7px; }
+    .next-up-lead::after { position: absolute; left: 0; bottom: 0; width: 36px; height: 3px; border-radius: 2px; background: var(--yellow); content: ""; }
     .update-heading-icon {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
       border: 1px solid #eee5be;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #fbf6df;
       color: #806b12;
       font-size: 16px;
+      flex: 0 0 auto;
     }
     .update-heading-icon svg,
-    .next-up-icon svg { width: 20px; height: 20px; }
-    .update-col ul { margin: 0; padding: 0; list-style: none; }
-    .update-col li { position: relative; margin-bottom: 10px; padding-left: 17px; color: #5d6064; font-size: 13px; line-height: 1.5; }
-    .update-col li:last-child { margin-bottom: 0; }
-    .update-col li::before { position: absolute; left: 0; top: 8px; width: 7px; height: 7px; transform: rotate(45deg); border-radius: 2px; background: var(--yellow); content: ""; }
+    .next-up-icon svg { width: 19px; height: 19px; }
+    .update-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .update-col li {
+      position: relative;
+      margin: 0;
+      padding: 11px 13px;
+      border: 1px solid #eceff3;
+      border-left: 3px solid var(--yellow);
+      border-radius: 7px;
+      background: #fafbfc;
+    }
+    .update-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .update-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .update-item-body {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #55595e;
+    }
+    .update-pill {
+      flex: 0 0 auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .update-pill-live { background: #e9f6ef; color: #1f6a44; }
+    .update-pill-date { background: #fbf6df; color: #7c650a; }
 
     .adoption {
       padding: 38px 40px 42px;
@@ -653,35 +708,77 @@
       <div class="eyebrow updates-eyebrow" contenteditable="true" spellcheck="false">More progress across Finance</div>
       <div class="update-col">
         <div class="update-heading">
-          <span class="update-heading-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M14.2 6.1c2.1-2.1 4.4-2.7 5.7-2.7-.1 1.3-.6 3.6-2.7 5.7l-4.3 4.3-3-3 4.3-4.3Z" stroke="#090909" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="m9.9 10.4-4 .5-1.9 1.9 4.7.8M13.6 14.1l-.5 4-1.9 1.9-.8-4.7M7.7 16.3l-2 2M5.3 14l-1.8 1.8M10 19.3l-1.8 1.8" stroke="#090909" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="update-heading-label" contenteditable="true" spellcheck="false">Now live</span>
+          <div class="update-heading-main">
+            <span class="update-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14.2 6.1c2.1-2.1 4.4-2.7 5.7-2.7-.1 1.3-.6 3.6-2.7 5.7l-4.3 4.3-3-3 4.3-4.3Z" stroke="#090909" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="m9.9 10.4-4 .5-1.9 1.9 4.7.8M13.6 14.1l-.5 4-1.9 1.9-.8-4.7M7.7 16.3l-2 2M5.3 14l-1.8 1.8M10 19.3l-1.8 1.8" stroke="#090909" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="update-heading-label" contenteditable="true" spellcheck="false">Now live</span>
+          </div>
+          <span class="update-pill update-pill-live" contenteditable="true" spellcheck="false">3 Live</span>
         </div>
         <ul>
-          <li contenteditable="true" spellcheck="false">PIT PerfectClose target view</li>
-          <li contenteditable="true" spellcheck="false">Account reconciliation gap analysis</li>
-          <li contenteditable="true" spellcheck="false">GL account drill-down in Waterfall</li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">PIT PerfectClose target view</span>
+              <span class="update-pill update-pill-live" contenteditable="true" spellcheck="false">Live</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Tracks close milestones against agreed target thresholds in one view.</p>
+          </li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">Account reconciliation gap analysis</span>
+              <span class="update-pill update-pill-live" contenteditable="true" spellcheck="false">Live</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Highlights open reconciliation variances for faster follow-up.</p>
+          </li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">GL account drill-down in Waterfall</span>
+              <span class="update-pill update-pill-live" contenteditable="true" spellcheck="false">Live</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Enables direct drill-down from summary variance to GL account detail.</p>
+          </li>
         </ul>
       </div>
       <div class="update-col">
         <div class="update-heading">
-          <span class="update-heading-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="#090909" stroke-width="1.5"/>
-              <path d="M7 3v4M17 3v4M3 9h18" stroke="#090909" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M7 13h3M14 13h3M7 17h3M14 17h3" stroke="#090909" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="update-heading-label" contenteditable="true" spellcheck="false">Upcoming</span>
+          <div class="update-heading-main">
+            <span class="update-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="#090909" stroke-width="1.5"/>
+                <path d="M7 3v4M17 3v4M3 9h18" stroke="#090909" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7 13h3M14 13h3M7 17h3M14 17h3" stroke="#090909" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="update-heading-label" contenteditable="true" spellcheck="false">Upcoming</span>
+          </div>
+          <span class="update-pill update-pill-date" contenteditable="true" spellcheck="false">Planned</span>
         </div>
         <ul>
-          <li contenteditable="true" spellcheck="false">Benchmarking against target thresholds</li>
-          <li contenteditable="true" spellcheck="false">Detailed views in FORT insights</li>
-          <li contenteditable="true" spellcheck="false">KPI glossary on PerfectClose</li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">Benchmarking against target thresholds</span>
+              <span class="update-pill update-pill-date" contenteditable="true" spellcheck="false">Next</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Compares zone and entity performance against target bands.</p>
+          </li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">Detailed views in FORT insights</span>
+              <span class="update-pill update-pill-date" contenteditable="true" spellcheck="false">Next</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Adds deeper operational breakdowns inside FORT reporting.</p>
+          </li>
+          <li>
+            <div class="update-item-top">
+              <span class="update-item-title" contenteditable="true" spellcheck="false">KPI glossary on PerfectClose</span>
+              <span class="update-pill update-pill-date" contenteditable="true" spellcheck="false">Next</span>
+            </div>
+            <p class="update-item-body" contenteditable="true" spellcheck="false">Standardizes metric definitions directly alongside the close dashboard.</p>
+          </li>
         </ul>
       </div>
     </section>

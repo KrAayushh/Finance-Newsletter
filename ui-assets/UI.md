@@ -35,6 +35,9 @@ These are the prototype's chosen colors, not certified corporate brand specifica
 - Use two desktop columns for the update cards and three for adoption metrics. Use a centered two-column metric layout on tablets, then stack below 680px; check 390px and 320px viewports.
 - Hero: up to 50px desktop and 30px mobile; display stack is Abadi MT Condensed Light, Abadi, Arial Narrow, Segoe UI Light, Segoe UI, sans-serif. Abadi was not found in the initial local font check; never claim it renders without verification.
 - Body stack: Segoe UI, Helvetica Neue, sans-serif. Main section headings: 23px desktop / 20px mobile. Supporting copy should remain readable and secondary to the section title and key values.
+- **Now Live & Upcoming card structure (Idea B — Accent-Bar Blocks with Micro-Tags):** Keep the existing font families unchanged; separate header, item title, and item body structurally:
+  - Card header (`NOW LIVE` / `UPCOMING`): uppercase header with a bottom hairline divider and a summary pill on the right.
+  - Item blocks: left-accented sub-cards (`3px` gold left border) with a bold item title on its own line, a compact status/target-date pill (`Live`, `8 Dec`, etc.) on the right, and a concise 1–2 line muted body underneath.
 - Reuse the standard gold-rule eyebrow style for section labels; use the Now Live/Upcoming heading treatment for emphasized lines in the closing panels.
 - Keep newly introduced copy compact and labels legible; retain the prototype's existing brand-label tracking where useful.
 - Use subtle lift/shadow transitions for interactive cards and honor `prefers-reduced-motion`.
